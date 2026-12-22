@@ -1,40 +1,59 @@
-#  Dream Diary
+# Dream Diary
 
-Dream Diary is a cross-platform application built with Flutter that allows users to record, categorize, and deeply analyze their dream experiences. 
+**A cross-platform Flutter app for recording dreams, filtering them by category and emotion, and seeing patterns over time.**
 
-Whether it's a lucid dream, a nightmare, or an abstract fantasy, Dream Diary provides a secure and intuitive space to track your subconscious mind, complete with rich analytics and offline capabilities.
+🔗 Live web build: **[diary-dream-my-app-1.web.app](https://diary-dream-my-app-1.web.app)**
 
-##  Features
+![Dream Diary dashboard](docs/screenshots/dashboard.png)
 
-* **Secure Authentication:** User registration and login powered by Firebase Authentication.
-* **Dream Recording:** Capture detailed dream descriptions, set categories (e.g., Lucid, Nightmare, Abstract), log your emotional state, and add custom tags.
-* **Smart Dashboard:** Browse your dream history with powerful filtering options (by date range, category, or emotional state).
-* **Analytics & Statistics:** Visual insights into your dream patterns, including top categories, dream quality distribution, and average sleep duration metrics.
-* **Offline Mode:** Drafts and dream entries are cached locally for offline access and seamlessly synced to the cloud once the connection is restored.
-* **Export Functionality:** Easily export specific dream entries as local text files.
-* **Adaptive UI:** Fully responsive Material Design with automatic Light and Dark mode support.
+## Features
 
-##  Tech Stack
+- **Accounts.** Sign up and log in with email and password or Google, email verification, password reset and "Remember me" (Firebase Authentication).
+- **Dream entries.** Title, description, category (Lucid Dream, Nightmare, Abstract, …), emotional state, rating and tags. Entries can be saved as drafts and finished later.
+- **Dashboard.** All dreams newest first, with filters by date range, category and emotional state.
+- **Analytics.** Statistics for the last week, month or year: most frequent categories and the share of positive, neutral and negative dreams.
+- **Export.** Download all dreams as a JSON file.
+- **Light and dark themes.**
+- **Error monitoring** with Sentry.
 
-* **Frontend:** [Flutter](https://flutter.dev/) & Dart
-* **Backend as a Service (BaaS):** * **Firebase Auth** (User management)
-  * **Firebase Firestore** (Cloud database for dream storage)
-  * **Firebase Hosting** (Web application deployment)
-* **CI/CD:** [Bitrise](https://bitrise.io/) (Automated testing, building, and deployment to Firebase)
-* **Local Storage:** IndexedDB / Shared Preferences (for offline caching)
+## Tech stack
 
-##  Getting Started
+| Layer | Tools |
+|---|---|
+| App | Flutter, Dart, Material Design, Provider for state |
+| Backend | Firebase Authentication, Cloud Firestore (`users`, `dreams`) |
+| Hosting | Firebase Hosting (web build) |
+| Monitoring | Sentry |
+| Platforms | Web, Android, iOS, macOS, Windows, Linux (one codebase) |
 
-To get a local copy up and running, follow these simple steps.
+## Project structure
 
-### Prerequisites
+```
+lib/
+  main.dart                 app entry, theme, Sentry init
+  models/                   Dream model
+  providers/                DreamProvider: loading, filtering, drafts
+  services/                 auth and Firestore repositories
+  constants/                UI strings
+  widgets/                  shared UI components
+  *_screen.dart             login, sign-up, verification, home, add / edit / detail, drafts, analytics
+```
 
-* Install [Flutter SDK](https://docs.flutter.dev/get-started/install) (Version 3.0.0 or higher)
-* Install Google Chrome (for web debugging)
-* An active Firebase project with Auth and Firestore enabled.
+## Run locally
 
-### Installation
+Requirements: Flutter SDK (Dart 3.9+) and a Firebase project with Authentication and Firestore enabled.
 
-1. **Clone the repo**
-   ```sh
-   git clone [url]
+```bash
+git clone https://github.com/anastasiashpilka/dream_diary_app.git
+cd dream_diary_app
+flutter pub get
+flutterfire configure        # connect your own Firebase project
+flutter run -d chrome        # or any connected device
+```
+
+Deploy the web build:
+
+```bash
+flutter build web
+firebase deploy --only hosting
+```
